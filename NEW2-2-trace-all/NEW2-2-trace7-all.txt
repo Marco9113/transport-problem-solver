@@ -1,0 +1,224 @@
+=== TRACE COMPLETE DU PROBLÈME ===
+
+-> Matrice des coûts :
+
+--- Matrice des Coûts ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 50   20   | 100
+ P2   | 10   50   | 200
+ P3   | 50   40   | 100
+ P4   | 45   35   | 200
+-------------------------
+ Comm | 300  300 
+
+--- Nord-Ouest ---
+
+=== Algorithme Nord-Ouest (corrigé) ===
+
+--- Proposition Initiale (Nord-Ouest corrigé) ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100   .   | 100
+ P2   | 200   0   | 200
+ P3   |  .   100  | 100
+ P4   |  .   200  | 200
+-------------------------
+ Comm | 300  300 
+Coût Total Z = 18000
+
+--- Balas-Hammer ---
+
+=== Algorithme Balas-Hammer ===
+
+--- Itération 1 (Balas-Hammer) ---
+Max pénalité 40 trouvée sur L 2
+Affectation: 200 en case (2, 1)
+
+--- Matrice fin Itération 1 ---
+       C1    C2   
+------------------
+ P1   |  .    .  
+ P2   | 200   .  
+ P3   |  .    .  
+ P4   |  .    .  
+------------------
+
+--- Itération 2 (Balas-Hammer) ---
+Max pénalité 30 trouvée sur L 1
+Affectation: 100 en case (1, 2)
+
+--- Matrice fin Itération 2 ---
+       C1    C2   
+------------------
+ P1   |  .   100 
+ P2   | 200   .  
+ P3   |  .    .  
+ P4   |  .    .  
+------------------
+
+--- Itération 3 (Balas-Hammer) ---
+Max pénalité 10 trouvée sur L 3
+Affectation: 100 en case (3, 2)
+
+--- Matrice fin Itération 3 ---
+       C1    C2   
+------------------
+ P1   |  .   100 
+ P2   | 200   .  
+ P3   |  .   100 
+ P4   |  .    .  
+------------------
+
+--- Itération 4 (Balas-Hammer) ---
+Max pénalité 45 trouvée sur C 1
+Affectation: 100 en case (4, 1)
+
+--- Matrice fin Itération 4 ---
+       C1    C2   
+------------------
+ P1   |  .   100 
+ P2   | 200   .  
+ P3   |  .   100 
+ P4   | 100   .  
+------------------
+
+--- Itération 5 (Balas-Hammer) ---
+Max pénalité 35 trouvée sur L 4
+Affectation: 100 en case (4, 2)
+
+--- Matrice fin Itération 5 ---
+       C1    C2   
+------------------
+ P1   |  .   100 
+ P2   | 200   .  
+ P3   |  .   100 
+ P4   | 100  100 
+------------------
+
+--- Proposition Initiale FINALE (Balas-Hammer) ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   100  | 100
+ P2   | 200   .   | 200
+ P3   |  .   100  | 100
+ P4   | 100  100  | 200
+-------------------------
+ Comm | 300  300 
+Coût Total Z = 16000
+
+--- Marche-Pied sur la proposition NO ---
+
+=== Méthode du Marche-Pied ===
+
+>>> Itération 1 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | 50   90  
+ P2   | 10   50  
+ P3   |  0   40  
+ P4   | -5   35  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   |  0   -70 
+ P2   |  0    0  
+ P3   | 50    0  
+ P4   | 50    0  
+------------------
+Arête entrante choisie : (0, 1) avec delta = -70
+Cycle trouvé : [(1, 2), (2, 2), (2, 1), (1, 1), (1, 2)]
+  + case (1,2)
+  - case (2,2)
+  + case (2,1)
+  - case (1,1)
+θ (quantité à transférer) = 0 ; arête candidate à supprimer = (2,2)
+Mise à jour effectuée. Nouvelle matrice :
+
+--- Proposition après itération 1 ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100   0   | 100
+ P2   | 200   .   | 200
+ P3   |  .   100  | 100
+ P4   |  .   200  | 200
+-------------------------
+ Comm | 300  300 
+Coût Total Z = 18000
+
+>>> Itération 2 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | 50   20  
+ P2   | 10   -20 
+ P3   | 70   40  
+ P4   | 65   35  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   |  0    0  
+ P2   |  0   70  
+ P3   | -20   0  
+ P4   | -20   0  
+------------------
+Arête entrante choisie : (2, 0) avec delta = -20
+Cycle trouvé : [(3, 1), (1, 1), (1, 2), (3, 2), (3, 1)]
+  + case (3,1)
+  - case (1,1)
+  + case (1,2)
+  - case (3,2)
+θ (quantité à transférer) = 100 ; arête candidate à supprimer = (1,1)
+Mise à jour effectuée. Nouvelle matrice :
+
+--- Proposition après itération 2 ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   100  | 100
+ P2   | 200   .   | 200
+ P3   | 100   0   | 100
+ P4   |  .   200  | 200
+-------------------------
+ Comm | 300  300 
+Coût Total Z = 16000
+
+>>> Itération 3 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | 30   20  
+ P2   | 10    0  
+ P3   | 50   40  
+ P4   | 45   35  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   | 20    0  
+ P2   |  0   50  
+ P3   |  0    0  
+ P4   |  0    0  
+------------------
+
+✅ Solution Optimale atteinte (aucune arête améliorante).
+*** COÛT FINAL Z OPTIMISÉ = 16000 ***
+
+--- SOLUTION OPTIMALE ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   100  | 100
+ P2   | 200   .   | 200
+ P3   | 100   0   | 100
+ P4   |  .   200  | 200
+-------------------------
+ Comm | 300  300 
+Coût Total Z = 16000

@@ -1,0 +1,91 @@
+=== TRACE COMPLETE DU PROBLÈME ===
+
+-> Matrice des coûts :
+
+--- Matrice des Coûts ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 10   20   | 100
+ P2   | 30   10   | 100
+-------------------------
+ Comm | 100  100 
+
+--- Nord-Ouest ---
+
+=== Algorithme Nord-Ouest (corrigé) ===
+
+--- Proposition Initiale (Nord-Ouest corrigé) ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100   0   | 100
+ P2   |  .   100  | 100
+-------------------------
+ Comm | 100  100 
+Coût Total Z = 2000
+
+--- Balas-Hammer ---
+
+=== Algorithme Balas-Hammer ===
+
+--- Itération 1 (Balas-Hammer) ---
+Max pénalité 20 trouvée sur L 2
+Affectation: 100 en case (2, 2)
+
+--- Matrice fin Itération 1 ---
+       C1    C2   
+------------------
+ P1   |  .    .  
+ P2   |  .   100 
+------------------
+
+--- Itération 2 (Balas-Hammer) ---
+Max pénalité 10 trouvée sur L 1
+Affectation: 100 en case (1, 1)
+
+--- Matrice fin Itération 2 ---
+       C1    C2   
+------------------
+ P1   | 100   .  
+ P2   |  .   100 
+------------------
+
+--- Proposition Initiale FINALE (Balas-Hammer) ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100   .   | 100
+ P2   |  .   100  | 100
+-------------------------
+ Comm | 100  100 
+Coût Total Z = 2000
+
+--- Marche-Pied sur la proposition NO ---
+
+=== Méthode du Marche-Pied ===
+
+>>> Itération 1 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | 10   20  
+ P2   |  0   10  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   |  0    0  
+ P2   | 30    0  
+------------------
+
+✅ Solution Optimale atteinte (aucune arête améliorante).
+*** COÛT FINAL Z OPTIMISÉ = 2000 ***
+
+--- SOLUTION OPTIMALE ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100   0   | 100
+ P2   |  .   100  | 100
+-------------------------
+ Comm | 100  100 
+Coût Total Z = 2000

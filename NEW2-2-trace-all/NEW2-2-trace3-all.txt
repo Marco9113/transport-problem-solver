@@ -1,0 +1,135 @@
+=== TRACE COMPLETE DU PROBLÈME ===
+
+-> Matrice des coûts :
+
+--- Matrice des Coûts ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 30   20   | 600
+ P2   | 10   50   | 500
+-------------------------
+ Comm | 100 1000 
+
+--- Nord-Ouest ---
+
+=== Algorithme Nord-Ouest (corrigé) ===
+
+--- Proposition Initiale (Nord-Ouest corrigé) ---
+       C1    C2    | Prov
+-------------------------
+ P1   | 100  500  | 600
+ P2   |  .   500  | 500
+-------------------------
+ Comm | 100 1000 
+Coût Total Z = 38000
+
+--- Balas-Hammer ---
+
+=== Algorithme Balas-Hammer ===
+
+--- Itération 1 (Balas-Hammer) ---
+Max pénalité 40 trouvée sur L 2
+Affectation: 100 en case (2, 1)
+
+--- Matrice fin Itération 1 ---
+       C1    C2   
+------------------
+ P1   |  .    .  
+ P2   | 100   .  
+------------------
+
+--- Itération 2 (Balas-Hammer) ---
+Max pénalité 50 trouvée sur L 2
+Affectation: 400 en case (2, 2)
+
+--- Matrice fin Itération 2 ---
+       C1    C2   
+------------------
+ P1   |  .    .  
+ P2   | 100  400 
+------------------
+
+--- Itération 3 (Balas-Hammer) ---
+Max pénalité 20 trouvée sur L 1
+Affectation: 600 en case (1, 2)
+
+--- Matrice fin Itération 3 ---
+       C1    C2   
+------------------
+ P1   |  .   600 
+ P2   | 100  400 
+------------------
+
+--- Proposition Initiale FINALE (Balas-Hammer) ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   600  | 600
+ P2   | 100  400  | 500
+-------------------------
+ Comm | 100 1000 
+Coût Total Z = 33000
+
+--- Marche-Pied sur la proposition NO ---
+
+=== Méthode du Marche-Pied ===
+
+>>> Itération 1 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | 30   20  
+ P2   | 60   50  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   |  0    0  
+ P2   | -50   0  
+------------------
+Arête entrante choisie : (1, 0) avec delta = -50
+Cycle trouvé : [(2, 1), (1, 1), (1, 2), (2, 2), (2, 1)]
+  + case (2,1)
+  - case (1,1)
+  + case (1,2)
+  - case (2,2)
+θ (quantité à transférer) = 100 ; arête candidate à supprimer = (1,1)
+Mise à jour effectuée. Nouvelle matrice :
+
+--- Proposition après itération 1 ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   600  | 600
+ P2   | 100  400  | 500
+-------------------------
+ Comm | 100 1000 
+Coût Total Z = 33000
+
+>>> Itération 2 <<<
+
+--- Table des Coûts Potentiels (u+v) ---
+       C1    C2   
+------------------
+ P1   | -20  20  
+ P2   | 10   50  
+------------------
+
+--- Table des Coûts Marginaux (delta) ---
+       C1    C2   
+------------------
+ P1   | 50    0  
+ P2   |  0    0  
+------------------
+
+✅ Solution Optimale atteinte (aucune arête améliorante).
+*** COÛT FINAL Z OPTIMISÉ = 33000 ***
+
+--- SOLUTION OPTIMALE ---
+       C1    C2    | Prov
+-------------------------
+ P1   |  .   600  | 600
+ P2   | 100  400  | 500
+-------------------------
+ Comm | 100 1000 
+Coût Total Z = 33000
